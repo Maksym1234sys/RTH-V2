@@ -1,0 +1,29 @@
+.app-shell {
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.main-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.chat-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.chat-scroll__inner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--size-content);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
