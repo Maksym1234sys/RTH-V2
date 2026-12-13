@@ -16,20 +16,42 @@
 Скролл — только в `.chat-scroll`. Длинный текст/ссылки/код не распирают окно:
 `.message-content` получает `.message-bubble`.
 
-## Токены (`src/styles/tokens.css`)
+Два состояния стартового экрана:
+
+- пустой: `.chat-scroll__inner` (min-height 100%) содержит `.start-screen` с
+  `flex: 1; align-items: center; justify-content: center` — приветствие и композер
+  центрированы по вертикали и горизонтали внутри скролл-зоны;
+- есть сообщения: `.start-screen` не рендерится, лента занимает `.chat-scroll`,
+  композер — отдельный `footer.composer-dock` внизу `.main-pane`.
+
+## Палитра (`src/styles/tokens.css`) — строгий монохром
+
+Шкала: `#0a0a0a → #fafafa`, без хроматических оттенков.
 
 | Токен | Значение | Назначение |
 | --- | --- | --- |
-| `--bg` | `#0a0a0b` | фон окна |
-| `--surface` | `#141417` | композер, бабл |
-| `--surface-hover` / `--surface-active` | `#1b1b20` / `#202026` | hover / active плоских кнопок |
-| `--border` / `--border-strong` | `#2a2a31` / `#3d3d46` | 1px границы, focus-within |
-| `--text` / `--text-muted` / `--text-faint` | `#ededef` / `#8a8a94` / `#5f5f68` | текст, иконки, подсказки |
-| `--accent` / `--accent-hover` / `--accent-active` | `#3f6df2` / `#5580ff` / `#2f5ad6` | кнопка отправки |
-| `--accent-soft` | `#16203a` | фон сообщения пользователя |
-| `--radius-sm/md/lg/pill` | `6/10/18/999px` | скругления |
+| `--bg` | `#0a0a0a` | фон окна |
+| `--surface` | `#111111` | композер, бабл |
+| `--surface-hover` | `#1a1a1a` | hover плоских кнопок, бабл пользователя |
+| `--surface-active` | `#333333` | нажатие, выделение |
+| `--border` | `#333333` | границы 1px |
+| `--border-strong` | `#666666` | focus-within, граница бабла пользователя |
+| `--text` | `#fafafa` | основной текст |
+| `--text-muted` | `#a3a3a3` | вторичный текст, иконки, placeholder, подсказки |
+| `--accent` | `#fafafa` | кнопка отправки (белая), focus-ring |
+| `--accent-hover` | `#e5e5e5` | hover кнопки отправки |
+| `--accent-active` | `#a3a3a3` | нажатие кнопки отправки |
+| `--accent-text` | `#0a0a0a` | текст/иконка на кнопке отправки |
+| `--radius-sm/md/lg` | `6/10/18px` | скругления |
 | `--size-content` | `760px` | ширина ленты и композера |
 | `--font-sans` / `--font-mono` | Inter/system + mono | текст / служебные подписи |
+
+Хроматических токенов нет. Акцент — только контраст: белая кнопка с чёрной стрелкой.
+Локальных hex-цветов вне `tokens.css` нет (`grep -rn "#[0-9a-fA-F]\{3,8\}" src`).
+
+Контраст на своих фонах: `--text` на `--surface` ≈ 18:1, `--text-muted` на `--surface` ≈ 7:1,
+`--text-muted` на `--bg` ≈ 7.6:1, `--accent-text` на `--accent` ≈ 18:1 — вторичный текст
+не ниже 4.5:1.
 
 ## Запреты
 

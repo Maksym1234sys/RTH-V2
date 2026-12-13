@@ -28,12 +28,23 @@ export function ChatView() {
     setFiles([]);
   };
 
+  const composer = (
+    <Composer
+      value={text}
+      onValueChange={setText}
+      files={files}
+      onAddFiles={(added) => setFiles((prev) => [...prev, ...added])}
+      onRemoveFile={(index) => setFiles((prev) => prev.filter((_, i) => i !== index))}
+      onSubmit={send}
+    />
+  );
+
   return (
     <>
       <div className="chat-scroll">
         <div className="chat-scroll__inner">
           {messages.length === 0 ? (
-            <StartScreen greeting={greeting} />
+            <StartScreen greeting={greeting}>{composer}</StartScreen>
           ) : (
             <div className="feed">
               {messages.map((message) => (
@@ -51,16 +62,7 @@ export function ChatView() {
         </div>
       </div>
 
-      <footer className="composer-dock">
-        <Composer
-          value={text}
-          onValueChange={setText}
-          files={files}
-          onAddFiles={(added) => setFiles((prev) => [...prev, ...added])}
-          onRemoveFile={(index) => setFiles((prev) => prev.filter((_, i) => i !== index))}
-          onSubmit={send}
-        />
-      </footer>
+      {messages.length > 0 && <footer className="composer-dock">{composer}</footer>}
     </>
   );
 }

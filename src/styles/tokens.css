@@ -1,28 +1,27 @@
 :root {
   color-scheme: dark;
 
-  --bg: #0a0a0b;
-  --surface: #141417;
-  --surface-hover: #1b1b20;
-  --surface-active: #202026;
+  /* Monochrome scale: #0a0a0a → #fafafa, no chromatic hues. */
 
-  --border: #2a2a31;
-  --border-strong: #3d3d46;
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --surface-hover: #1a1a1a;
+  --surface-active: #333333;
 
-  --text: #ededef;
-  --text-muted: #8a8a94;
-  --text-faint: #5f5f68;
+  --border: #333333;
+  --border-strong: #666666;
 
-  --accent: #3f6df2;
-  --accent-hover: #5580ff;
-  --accent-active: #2f5ad6;
-  --accent-text: #ffffff;
-  --accent-soft: #16203a;
+  --text: #fafafa;
+  --text-muted: #a3a3a3;
+
+  --accent: #fafafa;
+  --accent-hover: #e5e5e5;
+  --accent-active: #a3a3a3;
+  --accent-text: #0a0a0a;
 
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 18px;
-  --radius-pill: 999px;
 
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
