@@ -215,3 +215,8 @@
   color: var(--text-dim);
   font-size: 13px;
 }
+
+.rail__settings.is-active {
+  background: var(--surface-hover);
+  color: var(--text);
+}

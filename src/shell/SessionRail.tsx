@@ -56,9 +56,17 @@ type SessionRailProps = {
   activeSession: string | null;
   onSelect: (id: string, prompt: string) => void;
   onNewSession: () => void;
+  settingsOpen: boolean;
+  onOpenSettings: () => void;
 };
 
-export function SessionRail({ activeSession, onSelect, onNewSession }: SessionRailProps) {
+export function SessionRail({
+  activeSession,
+  onSelect,
+  onNewSession,
+  settingsOpen,
+  onOpenSettings,
+}: SessionRailProps) {
   const [collapsed, setCollapsed] = useState<string[]>([]);
 
   const toggleDir = (dir: string) =>
@@ -116,7 +124,12 @@ export function SessionRail({ activeSession, onSelect, onNewSession }: SessionRa
       </div>
 
       <div className="rail__footer">
-        <Button variant="ghost" className="rail__settings">
+        <Button
+          variant="ghost"
+          className={cx("rail__settings", settingsOpen && "is-active")}
+          aria-current={settingsOpen ? "page" : undefined}
+          onClick={onOpenSettings}
+        >
           <SettingsIcon />
           <span>Settings</span>
         </Button>

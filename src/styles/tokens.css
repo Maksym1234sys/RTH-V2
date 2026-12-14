@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
 
-  /* Monochrome scale #0a0a0a → #fafafa. No chromatic tokens. */
+  /* Monochrome scale #0a0a0a -> #fafafa. No chromatic tokens. */
 
   --bg: #0a0a0a;
   --surface: #111111;
@@ -12,6 +12,7 @@
 
   --border-subtle: #1f1f1f;
   --border: #262626;
+  --border-active: #404040;
   --border-strong: #525252;
 
   --text: #fafafa;

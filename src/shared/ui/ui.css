@@ -16,7 +16,20 @@
     border-color var(--duration-state) linear;
 }
 
-.btn--ghost:hover:not(:disabled) {
+.btn--text {
+  width: auto;
+  height: 32px;
+  gap: 6px;
+  padding: 0 var(--space-3);
+  font-size: 12px;
+}
+
+.btn--text.btn--primary {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.btn--ghost.btn--text:hover:not(:disabled) {
   background: var(--surface-hover);
   color: var(--text);
 }

@@ -13,6 +13,7 @@ const MODELS: DropdownOption[] = [
 ];
 
 type ShellProps = {
+  view: "chat" | "settings";
   rail: ReactNode;
   railOpen: boolean;
   onToggleRail: () => void;
@@ -22,6 +23,7 @@ type ShellProps = {
 };
 
 export function Shell({
+  view,
   rail,
   railOpen,
   onToggleRail,
@@ -49,16 +51,18 @@ export function Shell({
       </aside>
 
       <main className="main-pane">
-        <header className="top-bar">
-          <Dropdown
-            ariaLabel="Select model"
-            value={model}
-            options={MODELS}
-            onChange={onModelChange}
-            variant="ghost"
-            align="center"
-          />
-        </header>
+        {view === "chat" && (
+          <header className="top-bar">
+            <Dropdown
+              ariaLabel="Select model"
+              value={model}
+              options={MODELS}
+              onChange={onModelChange}
+              variant="ghost"
+              align="center"
+            />
+          </header>
+        )}
         {children}
       </main>
     </div>

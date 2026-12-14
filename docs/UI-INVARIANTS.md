@@ -1,9 +1,10 @@
-# UI invariants (принятые в RTH-V2)
+# UI invariants (adopted in RTH-V2)
 
-Источник: правила владельца проекта, раздел «Железные правила интерфейса».
-Реализация: `src/shell/shell.css`, `src/chat/chat.css`, `src/styles/tokens.css`.
+Source: the owner's project rules, section "UI invariants".
+Implementation: `src/shell/shell.css`, `src/shell/settings/settings.css`, `src/chat/chat.css`,
+`src/styles/tokens.css`.
 
-## Геометрия
+## Geometry
 
 ```css
 .app-shell { display: flex; height: 100dvh; overflow: hidden; }
@@ -13,62 +14,59 @@
 .message-bubble pre { max-width: 100%; overflow-x: auto; }
 ```
 
-Скролл — только в `.chat-scroll` и `.rail__list`. Длинный текст не распирает окно:
-`.message-content` получает `.message-bubble`.
+Scrolling happens only inside `.chat-scroll`, `.rail__list`, and `.settings__scroll`.
 
-Два состояния:
+Chat has two states:
 
-- пусто: `.chat-scroll__inner` (min-height 100%) → `.start-screen` с
-  `flex: 1; align-items: center; justify-content: center; gap: 28px` — приветствие и
-  композер одним блоком по центру скролл-зоны;
-- есть сообщения: `.start-screen` не рендерится, лента занимает `.chat-scroll`,
-  композер — `footer.composer-dock` внизу `.main-pane`; меню композера в доке
-  раскрываются вверх (`.composer-dock .dropdown__menu`).
+- empty: `.chat-scroll__inner` (min-height 100%) -> `.start-screen` with
+  `flex: 1; align-items: center; justify-content: center; gap: 28px` — greeting and composer
+  centered as one block;
+- filled: `.start-screen` is not rendered, the feed fills `.chat-scroll`, and the composer
+  becomes `footer.composer-dock` at the bottom (its menus open upwards).
 
-Рейл: `position: fixed` шириной `--rail-width: 248px`, `transform: translateX(-100%)`,
-`.is-open` → `translateX(0)`; на `min-width: 768px` открытый рейл сдвигает `.app-shell`
-через `padding-left`. На `< 768px` — оверлей + `.rail-scrim`, по умолчанию закрыт.
+Settings replaces `.main-pane` content while the rail stays mounted: header, category nav
+(vertical, horizontal scroll below 768px), scrolling pane, sticky footer.
 
-## Палитра (`src/styles/tokens.css`) — строгий монохром
+## Palette (`src/styles/tokens.css`) — strict monochrome
 
-Шкала `#0a0a0a → #fafafa`, хроматических токенов нет.
+Scale `#0a0a0a -> #fafafa`, no chromatic tokens.
 
-| Токен | Значение | Назначение |
+| Token | Value | Use |
 | --- | --- | --- |
-| `--bg` | `#0a0a0a` | фон окна, рейл |
-| `--surface` | `#111111` | панель композера, меню, чипы |
-| `--surface-raised` | `#141414` | hover кнопки модели, hover сессии |
-| `--surface-hover` | `#161616` | активная сессия, hover rail-кнопок |
-| `--surface-active` | `#1a1a1a` | hover контролов, бабл пользователя, disabled send |
-| `--surface-selected` | `#1f1f1f` | выбранный пункт меню |
-| `--border-subtle` | `#1f1f1f` | граница рейла, разделитель футера |
-| `--border` | `#262626` | границы композера и контролов |
-| `--border-strong` | `#525252` | `:focus-within` композера |
-| `--text` | `#fafafa` | основной текст, активный элемент |
-| `--text-muted` | `#a3a3a3` | триггеры селекторов, метаданные |
-| `--text-dim` | `#888888` | placeholder, названия воркспейсов, сессии, иконки |
-| `--text-faint` | `#737373` | только disabled (кнопка отправки, заглушка ⋮) |
-| `--accent` | `#fafafa` | кнопка отправки (белая), focus-ring, выделение |
-| `--accent-hover` / `--accent-active` | `#e5e5e5` / `#a3a3a3` | hover / active отправки |
-| `--accent-text` | `#0a0a0a` | иконка на кнопке отправки |
-| `--radius-xs/sm/md/lg/xl` | `8/12/14/20/28px` | чипы / пункты меню / кнопки / меню / композер |
-| `--rail-width` | `248px` | ширина рейла сессий |
-| `--size-content` | `640px` | ширина hero и композера |
-| `--font-sans` / `--font-display` / `--font-mono` | system-стек | текст / h1 / служебные подписи |
+| `--bg` | `#0a0a0a` | window and rail background |
+| `--surface` | `#111111` | composer, panels, inputs, menus |
+| `--surface-raised` | `#141414` | hovered model trigger, hovered session |
+| `--surface-hover` | `#161616` | active session, hovered rail buttons |
+| `--surface-active` | `#1a1a1a` | active tab, active pill, user bubble, disabled send |
+| `--surface-selected` | `#1f1f1f` | selected menu option |
+| `--border-subtle` | `#1f1f1f` | rail border, section dividers (mockup `#222222`) |
+| `--border` | `#262626` | inputs, pills, composer |
+| `--border-active` | `#404040` | selected pill / segment (mockup `#404040`) |
+| `--border-strong` | `#525252` | focus-within, focus border |
+| `--text` | `#fafafa` | primary text, active items |
+| `--text-muted` | `#a3a3a3` | selectors, secondary labels |
+| `--text-dim` | `#888888` | placeholder, sessions, hints, labels |
+| `--text-faint` | `#737373` | disabled only |
+| `--accent` | `#fafafa` | send/Save button, focus ring, selection |
+| `--accent-hover` / `--accent-active` | `#e5e5e5` / `#a3a3a3` | button hover / active |
+| `--accent-text` | `#0a0a0a` | icon/text on the light button |
+| `--radius-xs/sm/md/lg/xl` | `8/12/14/20/28px` | chips / inputs / buttons / menus / composer |
+| `--rail-width` | `248px` | session rail width |
+| `--size-content` | `640px` | hero and composer width |
 
-Контраст (WCAG, на своих фонах): `--text` 18.1:1 на `--surface`; `--text-muted` 7.5:1;
-`--text-dim` 5.3:1 на `--surface` и 4.9:1 на `--surface-active`; `--accent-text` на
-`--accent` 19:1. `--text-faint` (4.0:1) используется только в `disabled`, где контраст
-не требуется.
+Contrast (WCAG, on their own backgrounds): `--text` 18.1:1 on `--surface`; `--text-muted` 7.5:1;
+`--text-dim` 5.3:1 on `--surface` and 4.9:1 on `--surface-active`; `--accent-text` on `--accent`
+19:1. `--text-faint` (4.0:1) is used only for disabled controls.
 
-## Запреты
+## Prohibitions
 
-Нет `gradient`, `backdrop-filter`, `box-shadow`/`drop-shadow`, `text-shadow`, `filter`,
-эмодзи, crimson и severity-цветов. Проверка:
+No `gradient`, `backdrop-filter`, `box-shadow`/`drop-shadow`, `text-shadow`, `filter`, emoji,
+crimson, or severity colours. Check:
 `grep -rnE "gradient|blur|box-shadow|drop-shadow|filter:|text-shadow" src`.
 
-## Состояния
+## States
 
-`default`/`hover`/`active`/`focus-visible`/`disabled` у `.btn` (ghost/outline/primary),
-`.dropdown__trigger`, `.dropdown__option`, `.rail__dir`, `.rail__session`,
-`.composer__file-remove`; `:focus-within` — у `.prompt-input`.
+`default`/`hover`/`active`/`focus-visible`/`disabled` for `.btn` (ghost/outline/primary),
+`.dropdown__trigger`, `.dropdown__option`, `.rail__dir`, `.rail__session`, `.settings__tab`,
+`.pill`, `.segmented__item`, `.switch`, `.input`, `.textarea`, `.composer__file-remove`;
+`:focus-within` for `.prompt-input` and `.input-affix`.
