@@ -1,36 +1,50 @@
 :root {
   color-scheme: dark;
 
-  /* Monochrome scale: #0a0a0a → #fafafa, no chromatic hues. */
+  /* Monochrome scale #0a0a0a → #fafafa. No chromatic tokens. */
 
   --bg: #0a0a0a;
   --surface: #111111;
-  --surface-hover: #1a1a1a;
-  --surface-active: #333333;
+  --surface-raised: #141414;
+  --surface-hover: #161616;
+  --surface-active: #1a1a1a;
+  --surface-selected: #1f1f1f;
 
-  --border: #333333;
-  --border-strong: #666666;
+  --border-subtle: #1f1f1f;
+  --border: #262626;
+  --border-strong: #525252;
 
   --text: #fafafa;
   --text-muted: #a3a3a3;
+  --text-dim: #888888;
+  --text-faint: #737373; /* disabled only */
 
   --accent: #fafafa;
   --accent-hover: #e5e5e5;
   --accent-active: #a3a3a3;
   --accent-text: #0a0a0a;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 18px;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
 
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Sora", "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
 
-  --size-content: 760px;
+  --rail-width: 248px;
+  --size-content: 640px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 24px;
   --space-6: 32px;
+  --space-7: 28px;
+
+  --duration-state: 140ms;
+  --duration-surface: 220ms;
+  --ease-surface: cubic-bezier(0.16, 1, 0.3, 1);
 }

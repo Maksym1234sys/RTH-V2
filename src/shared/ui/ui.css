@@ -4,23 +4,16 @@
   justify-content: center;
   flex: 0 0 auto;
   gap: var(--space-2);
+  width: 32px;
   height: 32px;
   padding: 0;
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: transparent;
-  color: var(--text-muted);
+  color: var(--text-dim);
   cursor: pointer;
-  transition: background-color 120ms linear, color 120ms linear;
-}
-
-.btn--icon {
-  width: 32px;
-}
-
-.btn--sm {
-  height: 28px;
-  padding: 0 var(--space-3);
+  transition: background-color var(--duration-state) linear, color var(--duration-state) linear,
+    border-color var(--duration-state) linear;
 }
 
 .btn--ghost:hover:not(:disabled) {
@@ -30,6 +23,19 @@
 
 .btn--ghost:active:not(:disabled) {
   background: var(--surface-active);
+}
+
+.btn--outline {
+  border-color: var(--border);
+}
+
+.btn--outline:hover:not(:disabled) {
+  background: var(--surface-active);
+  color: var(--text);
+}
+
+.btn--outline:active:not(:disabled) {
+  background: var(--surface-selected);
 }
 
 .btn--primary {
@@ -49,66 +55,17 @@
 }
 
 .btn:disabled {
-  color: var(--text-muted);
+  color: var(--text-faint);
   cursor: not-allowed;
 }
 
 .btn--primary:disabled {
-  border-color: var(--surface-active);
+  border-color: var(--border);
   background: var(--surface-active);
-  color: var(--text-muted);
+  color: var(--text-faint);
 }
 
-.prompt-input {
-  display: flex;
-  align-items: flex-end;
-  gap: var(--space-2);
-  padding: var(--space-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  cursor: text;
-}
-
-.prompt-input:focus-within {
-  border-color: var(--border-strong);
-}
-
-.prompt-input--disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.prompt-input__actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-}
-
-.prompt-input__textarea {
-  flex: 1;
-  min-width: 0;
-  min-height: 36px;
-  max-height: 240px;
-  padding: 7px var(--space-1);
-  border: none;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--text);
-  font-size: 15px;
-  line-height: 1.45;
-  resize: none;
-  overflow-y: auto;
-}
-
-.prompt-input__textarea::placeholder {
-  color: var(--text-muted);
-}
-
-.prompt-input__textarea:focus-visible {
-  outline: none;
-}
-
+/* Message list (ai-elements Message shell). */
 .message {
   display: flex;
   width: 100%;

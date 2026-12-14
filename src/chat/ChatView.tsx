@@ -11,31 +11,41 @@ type SentMessage = {
   files: string[];
 };
 
-export function ChatView() {
+type ChatViewProps = {
+  draft: string;
+  onDraftChange: (value: string) => void;
+};
+
+export function ChatView({ draft, onDraftChange }: ChatViewProps) {
   const [greeting] = useState(pickGreeting);
   const [messages, setMessages] = useState<SentMessage[]>([]);
-  const [text, setText] = useState("");
   const [files, setFiles] = useState<File[]>([]);
+  const [mode, setMode] = useState("Auto");
+  const [effort, setEffort] = useState("Mid");
 
   const send = () => {
-    const body = text.trim();
+    const body = draft.trim();
     if (!body) return;
     setMessages((prev) => [
       ...prev,
       { id: crypto.randomUUID(), text: body, files: files.map((file) => file.name) },
     ]);
-    setText("");
+    onDraftChange("");
     setFiles([]);
   };
 
   const composer = (
     <Composer
-      value={text}
-      onValueChange={setText}
+      value={draft}
+      onValueChange={onDraftChange}
       files={files}
       onAddFiles={(added) => setFiles((prev) => [...prev, ...added])}
       onRemoveFile={(index) => setFiles((prev) => prev.filter((_, i) => i !== index))}
       onSubmit={send}
+      mode={mode}
+      onModeChange={setMode}
+      effort={effort}
+      onEffortChange={setEffort}
     />
   );
 

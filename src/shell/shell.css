@@ -2,6 +2,14 @@
   display: flex;
   height: 100dvh;
   overflow: hidden;
+  padding-left: 0;
+  transition: padding-left var(--duration-surface) var(--ease-surface);
+}
+
+@media (min-width: 768px) {
+  .app-shell.is-rail-open {
+    padding-left: var(--rail-width);
+  }
 }
 
 .main-pane {
@@ -12,18 +20,198 @@
   min-height: 0;
 }
 
-.chat-scroll {
+.top-bar {
+  display: flex;
+  justify-content: center;
+  padding: 20px var(--space-5) 0;
+}
+
+.rail-toggle {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 50;
+}
+
+.rail-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgb(0 0 0 / 0.7);
+}
+
+@media (min-width: 768px) {
+  .rail-scrim {
+    display: none;
+  }
+}
+
+.session-rail {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  width: var(--rail-width);
+  background: var(--bg);
+  border-right: 1px solid var(--border-subtle);
+  transform: translateX(-100%);
+  transition: transform var(--duration-surface) var(--ease-surface);
+  user-select: none;
+}
+
+.session-rail.is-open {
+  transform: translateX(0);
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.rail__brand {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  margin: 10px 0 var(--space-2);
+  padding: 0 var(--space-4) 0 56px;
+}
+
+.rail__logo {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.rail__new {
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+.rail__new-btn {
+  width: 100%;
+  height: 36px;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.rail__new-btn svg {
+  color: var(--text-dim);
+}
+
+.rail__list {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
   min-height: 0;
+  padding: 0 var(--space-3) var(--space-4);
   overflow-y: auto;
 }
 
-.chat-scroll__inner {
+.rail__label {
+  margin: 0;
+  padding: var(--space-1) var(--space-2) 0;
+  color: var(--text-dim);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rail__group {
   display: flex;
   flex-direction: column;
+  gap: 2px;
+}
+
+.rail__dir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   width: 100%;
-  max-width: var(--size-content);
-  min-height: 100%;
-  margin: 0 auto;
-  padding: 0 var(--space-5);
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color var(--duration-state) linear;
+}
+
+.rail__dir:hover {
+  color: var(--text);
+}
+
+.rail__dir-name {
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rail__chevron {
+  display: inline-flex;
+  flex: 0 0 auto;
+  transition: transform 160ms linear;
+}
+
+.rail__chevron.is-collapsed {
+  transform: rotate(-90deg);
+}
+
+.rail__sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: var(--space-2);
+}
+
+.rail__session {
+  overflow: hidden;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 13px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--duration-state) linear, color var(--duration-state) linear;
+}
+
+.rail__session:hover {
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.rail__session.is-active {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.rail__footer {
+  padding: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.rail__settings {
+  width: 100%;
+  height: 36px;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  padding: 0 10px;
+  color: var(--text-dim);
+  font-size: 13px;
 }

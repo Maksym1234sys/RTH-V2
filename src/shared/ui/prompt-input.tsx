@@ -21,6 +21,7 @@ import {
 } from "react";
 import { cx } from "./cx";
 import { Textarea } from "./textarea";
+import "./prompt-input.css";
 
 type PromptInputContextValue = {
   value: string;

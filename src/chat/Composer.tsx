@@ -1,12 +1,30 @@
 import { useRef, type ChangeEvent } from "react";
 import { Button } from "../shared/ui/button";
-import { ArrowUpIcon, EllipsisVerticalIcon, PaperclipIcon, PlusIcon } from "../shared/ui/icons";
+import { Dropdown, type DropdownOption } from "../shared/ui/dropdown";
+import {
+  ArrowUpIcon,
+  EllipsisVerticalIcon,
+  PaperclipIcon,
+  PlusIcon,
+} from "../shared/ui/icons";
 import {
   PromptInput,
   PromptInputActions,
   PromptInputTextarea,
 } from "../shared/ui/prompt-input";
 import "./chat.css";
+
+const MODES: DropdownOption[] = [
+  { value: "Auto", label: "Auto" },
+  { value: "Plan", label: "Plan" },
+  { value: "Ask Only", label: "Ask Only" },
+];
+
+const EFFORTS: DropdownOption[] = [
+  { value: "Min", label: "Min" },
+  { value: "Mid", label: "Mid" },
+  { value: "Max", label: "Max" },
+];
 
 type ComposerProps = {
   value: string;
@@ -15,6 +33,10 @@ type ComposerProps = {
   onAddFiles: (files: File[]) => void;
   onRemoveFile: (index: number) => void;
   onSubmit: () => void;
+  mode: string;
+  onModeChange: (mode: string) => void;
+  effort: string;
+  onEffortChange: (effort: string) => void;
 };
 
 export function Composer({
@@ -24,6 +46,10 @@ export function Composer({
   onAddFiles,
   onRemoveFile,
   onSubmit,
+  mode,
+  onModeChange,
+  effort,
+  onEffortChange,
 }: ComposerProps) {
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -33,7 +59,7 @@ export function Composer({
   };
 
   return (
-    <div className="composer">
+    <PromptInput value={value} onValueChange={onValueChange} onSubmit={onSubmit}>
       {files.length > 0 && (
         <ul className="composer__files">
           {files.map((file, index) => (
@@ -43,7 +69,7 @@ export function Composer({
               <button
                 type="button"
                 className="composer__file-remove"
-                aria-label={`Убрать ${file.name}`}
+                aria-label={`Remove ${file.name}`}
                 onClick={() => onRemoveFile(index)}
               >
                 ×
@@ -53,48 +79,47 @@ export function Composer({
         </ul>
       )}
 
-      <PromptInput
-        value={value}
-        onValueChange={onValueChange}
-        onSubmit={onSubmit}
-      >
+      <PromptInputTextarea
+        rows={2}
+        placeholder="Ask anything or drop a target..."
+        aria-label="Prompt"
+        autoFocus
+      />
+
+      <div className="prompt-input__row">
         <PromptInputActions>
-          <Button aria-label="Прикрепить документ" onClick={() => fileRef.current?.click()}>
-            <PlusIcon />
+          <Button variant="outline" aria-label="Attach scope" onClick={() => fileRef.current?.click()}>
+            <PlusIcon size={17} />
           </Button>
-          {/* Заглушка: без меню и обработчика, раскрывается на следующем этапе. */}
-          <Button aria-label="Дополнительные действия" title="Ещё">
-            <EllipsisVerticalIcon />
+          {/* Stub: no menu, no handler — reserved for the next stage. */}
+          <Button variant="outline" className="composer__stub" aria-label="More actions">
+            <EllipsisVerticalIcon size={17} />
           </Button>
-          <input
-            ref={fileRef}
-            type="file"
-            multiple
-            hidden
-            onChange={handleFiles}
-            tabIndex={-1}
+          <input ref={fileRef} type="file" multiple hidden onChange={handleFiles} tabIndex={-1} />
+          <Dropdown
+            ariaLabel="Execution mode"
+            value={mode}
+            options={MODES}
+            onChange={onModeChange}
+          />
+          <Dropdown
+            ariaLabel="Think effort"
+            value={effort}
+            options={EFFORTS}
+            onChange={onEffortChange}
+            prefix="Think: "
           />
         </PromptInputActions>
 
-        <PromptInputTextarea
-          placeholder="Опиши задачу — например, проверь периметр локальной сети"
-          aria-label="Запрос"
-          autoFocus
-        />
-
-        <PromptInputActions>
-          <Button
-            variant="primary"
-            aria-label="Отправить"
-            disabled={!value.trim()}
-            onClick={onSubmit}
-          >
-            <ArrowUpIcon />
-          </Button>
-        </PromptInputActions>
-      </PromptInput>
-
-      <p className="composer__hint">Enter — отправить · Shift+Enter — новая строка</p>
-    </div>
+        <Button
+          variant="primary"
+          aria-label="Start run"
+          disabled={!value.trim()}
+          onClick={onSubmit}
+        >
+          <ArrowUpIcon />
+        </Button>
+      </div>
+    </PromptInput>
   );
 }
